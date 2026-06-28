@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Brain Byte Challenge</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:#edf5ff;
+
+font-family:"Times New Roman",serif;
+
+}
+
+.container{
+
+width:90%;
+
+max-width:950px;
+
+margin:30px auto;
+
+background:white;
+
+border-radius:15px;
+
+box-shadow:0 0 20px rgba(0,0,0,.2);
+
+padding:30px;
+
+}
+
+.header{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:20px;
+
+border-bottom:2px solid #ddd;
+
+padding-bottom:20px;
+
+margin-bottom:25px;
+
+}
+
+.header img{
+
+width:90px;
+
+}
+
+.title h1{
+
+font-size:52px;
+
+color:#111;
+
+}
+
+.title h2{
+
+color:#0b5d32;
+
+font-size:38px;
+
+}
+
+.namebox{
+
+margin:30px 0;
+
+}
+
+.namebox label{
+
+font-size:26px;
+
+font-weight:bold;
+
+}
+
+.namebox input{
+
+width:100%;
+
+padding:15px;
+
+font-size:22px;
+
+margin-top:10px;
+
+border:2px solid #bbb;
+
+border-radius:8px;
+
+}
+
+.instructions{
+
+background:#fff8df;
+
+border:1px solid orange;
+
+padding:20px;
+
+border-radius:10px;
+
+font-size:22px;
+
+margin-bottom:25px;
+
+}
+
+.question{
+
+background:#f8fff7;
+
+border:1px solid #b8d9b8;
+
+padding:20px;
+
+border-radius:10px;
+
+margin-bottom:18px;
+
+}
+
+.question p{
+
+font-size:24px;
+
+font-weight:bold;
+
+margin-bottom:15px;
+
+}
+
+.option{
+
+margin:10px 0;
+
+font-size:22px;
+
+}
+
+button{
+
+background:#0a7c2f;
+
+color:white;
+
+border:none;
+
+padding:15px 40px;
+
+font-size:24px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+display:block;
+
+margin:30px auto;
+
+}
+
+button:hover{
+
+background:#065d22;
+
+}
+
+#result{
+
+font-size:30px;
+
+text-align:center;
+
+font-weight:bold;
+
+color:red;
+
+margin-top:20px;
+
+}
+
+#certificate{
+
+display:none;
+
+margin-top:40px;
+
+border:12px solid #d4a017;
+
+padding:40px;
+
+background:#fffdf3;
+
+border-radius:12px;
+
+text-align:center;
+
+}
+
+#certificate h1{
+
+font-size:54px;
+
+color:#a86b00;
+
+margin-bottom:15px;
+
+}
+
+#certificate h2{
+
+font-size:42px;
+
+color:#0b5d32;
+
+}
+
+#studentCertificate{
+
+font-size:46px;
+
+color:#d40000;
+
+margin:30px;
+
+}
+
+#certificate p{
+
+font-size:28px;
+
+margin:15px;
+
+line-height:1.6;
+
+}
+
+#printBtn{
+
+background:#1c4fb8;
+
+}
+
+.footer{
+
+margin-top:30px;
+
+font-size:22px;
+
+color:#555;
+
+}
+
+@media(max-width:700px){
+
+.header{
+
+flex-direction:column;
+
+}
+
+.title h1{
+
+font-size:34px;
+
+}
+
+.title h2{
+
+font-size:28px;
+
+}
+
+.question p{
+
+font-size:20px;
+
+}
+
+.option{
+
+font-size:18px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<img src="logo.png">
+
+<div class="title">
+
+<h1>Brain Byte Challenge</h1>
+
+<h2>Delhi Public School</h2>
+
+</div>
+
+</div>
+
+<div class="namebox">
+
+<label>Enter Your Name</label>
+
+<input type="text" id="studentName" placeholder="Type your name here">
+
+</div>
+
+<div class="instructions">
+
+<b>Instructions:</b>
+
+Read each question carefully.
+
+Choose only one correct answer.
+
+You will receive a certificate only if all answers are correct.
+
+</div>
+
+<div id="quiz">
+
+<!-- Questions will be added in PART 2 -->
+
+</div>
+
+<button onclick="checkQuiz()">
+
+Submit Quiz
+
+</button>
+
+<div id="result"></div>
+
+<div id="certificate">
+
+<h1>CERTIFICATE OF EXCELLENCE</h1>
+
+<h2>
+
+<img src="logo.png" width="45">
+
+Delhi Public School
+
+</h2>
+
+<p>
+
+This certificate is proudly awarded to
+
+</p>
+
+<div id="studentCertificate"></div>
+
+<p>
+
+for successfully answering all questions correctly in
+
+<b>Brain Byte Challenge</b>
+
+</p>
+
+<p id="certificateDate"></p>
+
+<button id="printBtn" onclick="window.print()">
+
+🖨 Print / Save as PDF
+
+</button>
+
+<div class="footer">
+
+Keep Learning • Keep Growing
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+const questions = [
+
+{
+question:"1. Which of the following is an input device?",
+options:["Monitor","Keyboard","Printer","Speaker"],
+answer:1
+},
+
+{
+question:"2. Which part of a computer shows the information on the screen?",
+options:["CPU","Monitor","Keyboard","Mouse"],
+answer:1
+},
+
+{
+question:"3. Which of the following is used to point and click on objects?",
+options:["Keyboard","Mouse","Printer","Monitor"],
+answer:1
+},
+
+{
+question:"4. Which of the following is NOT a part of a computer?",
+options:["Monitor","Table","CPU","Keyboard"],
+answer:1
+},
+
+{
+question:"5. Which device is used to print on paper?",
+options:["Monitor","Printer","Speaker","Mouse"],
+answer:1
+}
+
+];
+
+let html="";
+
+questions.forEach((q,index)=>{
+
+html+=`
+
+<div class="question">
+
+<p>${q.question}</p>
+
+`;
+
+q.options.forEach((option,i)=>{
+
+html+=`
+
+<div class="option">
+
+<label>
+
+<input
+type="radio"
+name="q${index}"
+value="${i}"
+>
+
+${String.fromCharCode(97+i)}) ${option}
+
+</label>
+
+</div>
+
+`;
+
+});
+
+html+=`
+
+</div>
+
+`;
+
+});
+
+document.getElementById("quiz").innerHTML=html;
+function checkQuiz(){
+
+    const studentName = document.getElementById("studentName").value.trim();
+
+    if(studentName===""){
+
+        alert("Please enter your name.");
+
+        return;
+
+    }
+
+    let score=0;
+
+    questions.forEach((q,index)=>{
+
+        const selected=document.querySelector(
+            'input[name="q'+index+'"]:checked'
+        );
+
+        if(selected){
+
+            if(parseInt(selected.value)===q.answer){
+
+                score++;
+
+            }
+
+        }
+
+    });
+
+    const result=document.getElementById("result");
+
+    result.innerHTML="Your Score : <b>"+score+" / "+questions.length+"</b>";
+
+    if(score===questions.length){
+
+        document.getElementById("studentCertificate").innerHTML=
+        studentName;
+
+        const today=new Date();
+
+        document.getElementById("certificateDate").innerHTML=
+
+        "Date : "+today.toLocaleDateString();
+
+        document.getElementById("certificate").style.display="block";
+
+        result.style.color="green";
+
+        result.innerHTML="🎉 Congratulations! You scored 100%. Scroll down to download your certificate.";
+
+    }
+
+    else{
+
+        document.getElementById("certificate").style.display="none";
+
+        result.style.color="red";
+
+        result.innerHTML="You scored "+score+" out of "+questions.length+".<br>Score 5/5 to receive your certificate.";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
+
